@@ -1,0 +1,1 @@
+import{A as e}from"./index-DVzBv1OL.js";const n={getAll(){return e.get("/settings")},get(t){return e.get(`/settings/${t}`)},save(t,s){return e.post("/settings",{key:t,value:s})},delete(t){return e.delete(`/settings/${t}`)}};export{n as s};
