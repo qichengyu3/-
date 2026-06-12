@@ -1,0 +1,29 @@
+services:
+  server:
+    build: ./server
+    container_name: tabb-server
+    restart: unless-stopped
+    volumes:
+      - ./server/prisma:/app/prisma
+      - ./server/uploads:/app/uploads
+    environment:
+      - NODE_ENV=production
+    networks:
+      - tabb-network
+    command: >
+      sh -c "npx prisma db push --accept-data-loss && npm start"
+
+  client:
+    build: ./client
+    container_name: tabb-client
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      - server
+    networks:
+      - tabb-network
+
+networks:
+  tabb-network:
+    driver: bridge
